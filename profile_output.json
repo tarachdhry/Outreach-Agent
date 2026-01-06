@@ -1,0 +1,58 @@
+{
+  "headline": "AI-focused Product Manager who builds and scales AI systems",
+  "current_summary": "Tara Choudhary is an AI-focused Product Manager with significant hands-on experience in building LLM evaluation systems, RAG pipelines, and reliability frameworks. She has driven product and commercialization efforts at Morningstar Sustainalytics, delivering impressive growth. Tara leverages her combined expertise in AI technical development and strategic product management, thriving in early-stage startup environments.",
+  "technical_skills": [
+    "LLM evaluation frameworks",
+    "RAG pipelines",
+    "AI system architecture",
+    "Hybrid retrieval systems",
+    "Model stability and diagnostics"
+  ],
+  "product_skills": [
+    "Agile development",
+    "Go-to-Market strategy",
+    "Product lifecycle management",
+    "Cross-functional leadership"
+  ],
+  "unique_angles": [
+    "Hands-on creation of AI systems from concept to deployment",
+    "Proven track record in driving multimillion-dollar product growth",
+    "Expertise in integrating technical AI solutions with strategic business goals"
+  ],
+  "proof_points": [
+    {
+      "claim": "Increased multi-turn accuracy from 5% to 65% by redesigning system state handling.",
+      "context": "While developing an LLM Evaluation & Reliability System",
+      "insight": "Demonstrates deep technical expertise and problem-solving in AI development.",
+      "relevance": "technical"
+    },
+    {
+      "claim": "Owned and led a growth of a platform resulting in a 35% increase in user adoption.",
+      "context": "At Morningstar Sustainalytics",
+      "insight": "Shows capability to strategically manage and scale user-facing products in financial tech.",
+      "relevance": "growth"
+    },
+    {
+      "claim": "Led the commercialization strategy for multiple products, generating $15M in revenue.",
+      "context": "Senior Associate-ESG Product Commercialization at Morningstar Sustainalytics",
+      "insight": "Highlights successful strategic and financial leadership in product commercialization.",
+      "relevance": "leadership"
+    },
+    {
+      "claim": "Developed AI systems through independent projects and production-style experimentation with successful outcomes.",
+      "context": "Across various personal projects in AI domain",
+      "insight": "Proves autonomy and initiative in applying AI innovations practically.",
+      "relevance": "technical"
+    }
+  ],
+  "looking_for": "Product Manager roles in early-stage AI startups, particularly Series A/B with small, agile teams focused on pioneering in AI technology.",
+  "outreach_goal": "network_for_job",
+  "search_angles": [
+    "Startups actively developing AI tools and platforms",
+    "Series A/B companies with strong technological focus",
+    "Teams that value hands-on technical experience in product leadership",
+    "Startups demonstrating growth potential and innovative product offerings",
+    "Opportunities where leading end-to-end product development is emphasized",
+    "Environments that integrate product management with AI technical development"
+  ]
+}

@@ -112,7 +112,7 @@ def main():
         "product_skills": profile.product_skills,
         "unique_angles": profile.unique_angles,
         "proof_points": [
-            {"claim": pp.claim, "context": pp.context, "pm_insight": pp.pm_insight, "relevance": pp.relevance}
+            {"claim": pp.claim, "context": pp.context, "insight": pp.insight, "relevance": pp.relevance}
             for pp in profile.proof_points
         ],
         "looking_for": profile.looking_for,

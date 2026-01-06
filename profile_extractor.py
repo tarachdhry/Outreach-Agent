@@ -168,7 +168,7 @@ def extract_profile(
     )
     
     response = llm_client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-4-turbo",
         max_tokens=2000,
         messages=[
             {"role": "user", "content": prompt}
