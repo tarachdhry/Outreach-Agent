@@ -1,0 +1,108 @@
+{
+  "profile": {
+    "headline": "AI Product Manager who crafts and leads cutting-edge AI system developments",
+    "current_summary": "Tara Choudhary is an AI-focused Product Manager with a rich background in designing and building advanced AI systems, such as LLM evaluation systems, RAG pipelines, and reliability frameworks. Through independent projects and in professional arenas, Tara has proven expertise in driving product strategies and commercializing B2B platforms, resulting in significant growth and technical advancements.",
+    "technical_skills": [
+      "LLM evaluation frameworks",
+      "RAG pipelines",
+      "hybrid retrieval",
+      "model diagnostics",
+      "AI system integration"
+    ],
+    "product_skills": [
+      "Agile development",
+      "go-to-market strategy",
+      "product analytics",
+      "cross-functional leadership"
+    ],
+    "unique_angles": [
+      "Hands-on experience in building complex AI systems independently",
+      "Proven ability to lead product strategy and commercialization in B2B spaces",
+      "Strong foundation in handling both technical and strategic aspects of AI products"
+    ],
+    "proof_points": [
+      {
+        "claim": "Revamped a RAG system to achieve 66% retrieval precision",
+        "context": "Re-architected a production-grade RAG pipeline, integrating data-quality enhancements and new retrieval methods",
+        "insight": "Shows technical expertise in AI retrieval systems and problem-solving capabilities",
+        "relevance": "technical",
+        "source_type": "personal_project",
+        "source_name": "RAG System",
+        "action_type": "built"
+      },
+      {
+        "claim": "Drove a 35% increase in user adoption for an issuer platform",
+        "context": "Managed platform strategy and user growth, utilizing data-driven feature development",
+        "insight": "Demonstrates strong product management and growth driving skills",
+        "relevance": "growth",
+        "source_type": "job",
+        "source_name": "Morningstar Sustainalytics",
+        "action_type": "led"
+      },
+      {
+        "claim": "Generated $15M in new revenue through strategic product launches",
+        "context": "Spearheaded commercialization strategies for multiple products, enhancing market positioning",
+        "insight": "Highlights ability to strategically launch and position products for revenue growth",
+        "relevance": "product",
+        "source_type": "job",
+        "source_name": "Morningstar Sustainalytics",
+        "action_type": "led"
+      },
+      {
+        "claim": "Built and deployed an AI-powered fashion advisor platform",
+        "context": "Developed a multi-modal AI system using GPT-4V and PyTorch, integrating computer vision and personalized recommendations",
+        "insight": "Demonstrates hands-on capability in developing tailored AI solutions",
+        "relevance": "technical",
+        "source_type": "personal_project",
+        "source_name": "Fashion Advisor AI Platform",
+        "action_type": "built"
+      }
+    ],
+    "looking_for": "Seeking roles as a Product Manager or Growth Manager in Series A/B AI startups with small, dynamic teams.",
+    "outreach_goal": "network_for_job",
+    "search_angles": [
+      "AI startups",
+      "Product management in AI environments",
+      "Technical credibility in AI system building",
+      "Series A/B funding stage",
+      "Roles emphasizing cross-functional team leadership",
+      "Positions that require both technical and product growth expertise"
+    ]
+  },
+  "research": {
+    "company_name": "Temporal Technologies",
+    "website": "https://temporal.io",
+    "what_they_do": "Temporal Technologies provides an open-source platform for durable execution and microservices orchestration. It helps developers build scalable and reliable applications by managing complexities like failures, retries, and state management automatically, without the need for custom error-handling code.",
+    "recent_news": [
+      "Temporal announced a $103M Series B funding round in 2024 at a $1.5B valuation, a $146M Series C on March 30-31, 2025 at a $1.72B post-money valuation, and a $105M secondary sale on October 1, 2025 led by GIC at a $2.5B valuation."
+    ],
+    "hiring_signals": "Temporal Technologies is actively hiring, with 30-42 open positions across various domains such as engineering, developer success, and product, largely in remote roles across the US, Canada, India, Australia, and EMEA.",
+    "tech_stack": "Temporal's tech stack includes pluggable persistence layers like Cassandra and MySQL, gRPC for communication, and SDKs in multiple languages such as Go, Java, Python, Ruby, TypeScript, .NET, PHP, and Kotlin. The broader stack includes technologies like Kubernetes, Terraform, Grafana, Prometheus, and more for development and operational needs.",
+    "personalization_hooks": [
+      "Temporal's recent venture into serious funding rounds, including a $103M Series B and a $146M Series C, showcases its dynamic and high growth potential, aligning with your desire to join a fast-growing Series A/B startup team.",
+      "Your experience with AI system integration and evaluation, specifically in managing RAG pipelines and enhancing retrieval precisions, aligns well with Temporal's focus on building scalable and reliable applications, which could leverage sophisticated AI-based error handling and diagnostics in its orchestration platform."
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=wIpz4ioK0gI",
+      "https://mikhail.io/2020/10/practical-approach-to-temporal-architecture/",
+      "https://community.temporal.io/t/funding-announcement/760",
+      "https://salestools.io/report/temporal-103m-series-b-2024",
+      "https://www.ziprecruiter.com/Jobs/Temporal-Technologies",
+      "https://www.bizjournals.com/seattle/news/2025/10/01/temporal-tender-offer-gic-tiger-global-index.html",
+      "https://docs.temporal.io",
+      "https://temporal.io/blog/temporal-raises-secondary-funding",
+      "https://temporal.io/pages/ai-production-stack-report",
+      "https://talent.amplifypartners.com/jobs/temporal-technologies"
+    ],
+    "confidence": 0.8
+  },
+  "email": {
+    "subject_line": "Strategic AI Enhancements for Temporal's Next-Gen Orchestration Tools",
+    "body": "Hello Temporal Team,\n\nI was particularly impressed with your recent announcement of securing $350 million in funding, which underscores your commitment to revolutionizing microservices orchestration with advanced AI diagnostics. This is closely aligned with my own experience, where I led the integration of AI in a fashion tech platform to enhance system reliability by improving RAG pipeline retrieval precision to 66%. I see a direct opportunity to apply similar AI-enhanced diagnostics to elevate Temporal\u2019s robust platform, particularly as you scale globally.\n\nCould we discuss how my AI integration strategies could specifically address Temporal's needs in enhancing error detection mechanisms? I propose we explore a project where my experience with AI-driven platforms could significantly streamline and fortify your systems against the complexities of rapid scaling. A meeting to discuss this in detail could be highly beneficial.\n\nLooking forward to potentially collaborating and contributing to Temporal\u2019s innovative journey.\n\nBest regards,\nTara",
+    "personalization_used": [
+      "Company's recent funding and expansion",
+      "Temporal's specific commitment to AI in microservices orchestration"
+    ],
+    "confidence": 0.44
+  }
+}

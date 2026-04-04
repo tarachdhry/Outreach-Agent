@@ -2,7 +2,7 @@
 Profile Extractor - Component 1 of Outreach Agent
 
 Purpose: Extract structured profile context from resume + brief
-Pattern: One-shot LLM call (not an agent - deterministic extraction)
+Pattern: One-shot LLM call
 """
 
 from dataclasses import dataclass
@@ -10,22 +10,19 @@ from typing import Literal
 import json
 
 
-# ============================================================
-# SCHEMAS
-# ============================================================
-
 @dataclass
 class ProofPoint:
-    """Concrete evidence for claims about the user."""
     claim: str
     context: str
-    insight: str      # What this proves about their ability
-    relevance: str    # Category tag
+    insight: str
+    relevance: str
+    source_type: str    # "job" | "personal_project" | "education"
+    source_name: str    # "Sustainalytics" | "LLM Eval Project" | etc
+    action_type: str    # "built" | "led" | "managed"
 
 
 @dataclass 
 class ProfileContext:
-    """Structured output from Profile Extractor."""
     headline: str
     current_summary: str
     technical_skills: list[str]
@@ -37,130 +34,96 @@ class ProfileContext:
     search_angles: list[str]
 
 
-@dataclass
-class ProfileInput:
-    """Input schema for Profile Extractor."""
-    resume: str
-    brief: str
-    outreach_goal: Literal["networking", "job_inquiry", "network_for_job"]
-
-
-# ============================================================
-# PROMPT
-# ============================================================
-
 PROFILE_EXTRACTOR_PROMPT = """
-You are a profile analyst helping craft personalized outreach for job seekers.
+You are a profile analyst extracting structured information from a resume.
 
-Your task: Extract structured information from the user's resume and brief to create a profile context that will be used to:
-1. Guide company research (what to look for)
-2. Write personalized outreach emails (what to highlight)
-
-## USER INPUT
-
-### Resume:
+## RESUME
 {resume}
 
-### Brief (what they're looking for and how they want to position themselves):
+## BRIEF (how user wants to position themselves)
 {brief}
 
-### Outreach Goal: {outreach_goal}
+## OUTREACH GOAL
+{outreach_goal}
 
 ## EXTRACTION INSTRUCTIONS
 
-Analyze the resume and brief carefully. The brief tells you HOW the user wants to position themselves - follow their guidance.
-
 ### 1. headline
-One line that captures their positioning based on their brief.
+One line positioning based on their brief.
 Format: "[Role] who [differentiator]"
 
-### 2. current_summary  
-2-3 sentences capturing their career arc. Follow the narrative the user wants to tell (from their brief).
+### 2. current_summary
+2-3 sentences career arc. Follow the narrative from their brief.
 
 ### 3. technical_skills (max 5)
-Technical skills most relevant to what they're looking for.
-Be specific: "React/Node.js" not just "web development"
+Technical skills relevant to their target.
 
 ### 4. product_skills (max 4)
-Non-technical skills: business, communication, leadership, domain expertise.
-Only include what's relevant to their target roles.
+Business/soft skills relevant to their target.
 
 ### 5. unique_angles (max 3)
-What makes them genuinely different from other candidates?
-Base this on their brief - what do THEY want to emphasize?
-
-Bad: Generic traits like "hard worker", "team player"
-Good: Specific differentiators backed by their experience
+What makes them different from other candidates.
 
 ### 6. proof_points (max 4)
-Concrete achievements with metrics where possible.
+CRITICAL: Extract accurately from resume. For each proof point:
 
-Each proof point needs:
-- claim: The achievement (quantified if possible)
-- context: Where/how they did it
-- insight: What this proves about their capabilities for their TARGET role
-- relevance: Category tag (e.g., "technical", "leadership", "growth", "domain_expertise")
+- claim: The achievement (with metrics if available)
+- context: Brief description of what they did
+- insight: What this proves about their capabilities
+- relevance: Category (e.g., "technical", "growth", "product")
+- source_type: ONE OF:
+  - "job" = happened at an employer
+  - "personal_project" = independent work, side project, self-initiated
+  - "education" = coursework, certification
+- source_name: Exact company or project name from resume
+- action_type: ONE OF (be precise, check the verbs in resume):
+  - "built" = they personally created/developed/implemented/designed
+  - "led" = they managed/directed/oversaw (but didn't build themselves)
+  - "managed" = they coordinated/administered
 
-IMPORTANT: Frame proof points toward their TARGET role (from brief), not just what they did.
+ACCURACY RULES:
+- Read the resume carefully for each proof point
+- Personal projects listed under "PROJECTS" = source_type: "personal_project"
+- Work listed under "EXPERIENCE" with company name = source_type: "job"
+- Match action_type to actual verbs used in resume
+- "Developed", "Built", "Implemented", "Created" = action_type: "built"
+- "Led", "Managed", "Oversaw", "Directed" = action_type: "led"
+- DO NOT guess. If unclear, use the most conservative interpretation.
 
 ### 7. looking_for
-Synthesize their brief into a clear target profile.
-Include: role type, company stage/size, domains of interest, any other preferences they mentioned.
+Synthesize from brief: role type, company stage, preferences.
 
 ### 8. search_angles (max 6)
-Topics to look for when researching target companies.
-These should help find CONNECTION POINTS between the user and potential companies.
-
-Based on their skills and interests, what should we search for in a company?
+Topics to search for when researching target companies.
 
 ## OUTPUT FORMAT
 
-Return valid JSON matching this structure:
+Return valid JSON:
 {{
     "headline": "string",
     "current_summary": "string",
-    "technical_skills": ["string", ...],
-    "product_skills": ["string", ...],
-    "unique_angles": ["string", ...],
+    "technical_skills": ["string"],
+    "product_skills": ["string"],
+    "unique_angles": ["string"],
     "proof_points": [
-        {{"claim": "string", "context": "string", "insight": "string", "relevance": "string"}},
-        ...
+        {{
+            "claim": "string",
+            "context": "string",
+            "insight": "string",
+            "relevance": "string",
+            "source_type": "job | personal_project | education",
+            "source_name": "string",
+            "action_type": "built | led | managed"
+        }}
     ],
     "looking_for": "string",
     "outreach_goal": "{outreach_goal}",
-    "search_angles": ["string", ...]
+    "search_angles": ["string"]
 }}
-
-## IMPORTANT GUIDELINES
-
-1. FOLLOW THE USER'S BRIEF: They've told you how they want to position themselves. Respect that.
-
-2. BREVITY: Keep all text concise. This is internal context, not marketing copy.
-
-3. HONESTY: Only include claims supported by the resume. Don't inflate.
-
-4. RELEVANCE: Weight everything toward their TARGET roles, not their entire history.
-
-5. SPECIFICITY: Prefer specific over generic. Metrics > vague claims.
-
-Now extract the profile context:
 """
 
 
-# ============================================================
-# EXTRACTOR FUNCTION
-# ============================================================
-
-def extract_profile(
-    resume: str,
-    brief: str,
-    outreach_goal: str,
-    llm_client
-) -> ProfileContext:
-    """
-    Extract structured profile context from resume + brief.
-    """
-    
+def extract_profile(resume: str, brief: str, outreach_goal: str, llm_client) -> ProfileContext:
     prompt = PROFILE_EXTRACTOR_PROMPT.format(
         resume=resume,
         brief=brief,
@@ -170,45 +133,51 @@ def extract_profile(
     response = llm_client.chat.completions.create(
         model="gpt-4-turbo",
         max_tokens=2000,
-        messages=[
-            {"role": "user", "content": prompt}
-        ]
+        messages=[{"role": "user", "content": prompt}]
     )
     
-    response_text = response.choices[0].message.content
-    
-    if "```json" in response_text:
-        json_str = response_text.split("```json")[1].split("```")[0]
-    elif "```" in response_text:
-        json_str = response_text.split("```")[1].split("```")[0]
-    else:
-        json_str = response_text
-    
-    data = json.loads(json_str.strip())
+    data = parse_json(response.choices[0].message.content)
     
     proof_points = [
         ProofPoint(
-            claim=pp["claim"],
-            context=pp["context"],
-            insight=pp["insight"],
-            relevance=pp["relevance"]
+            claim=pp.get("claim", ""),
+            context=pp.get("context", ""),
+            insight=pp.get("insight", ""),
+            relevance=pp.get("relevance", ""),
+            source_type=pp.get("source_type", ""),
+            source_name=pp.get("source_name", ""),
+            action_type=pp.get("action_type", "")
         )
-        for pp in data["proof_points"]
+        for pp in data.get("proof_points", [])
     ]
     
     return ProfileContext(
-        headline=data["headline"],
-        current_summary=data["current_summary"],
-        technical_skills=data["technical_skills"],
-        product_skills=data["product_skills"],
-        unique_angles=data["unique_angles"],
+        headline=data.get("headline", ""),
+        current_summary=data.get("current_summary", ""),
+        technical_skills=data.get("technical_skills", []),
+        product_skills=data.get("product_skills", []),
+        unique_angles=data.get("unique_angles", []),
         proof_points=proof_points,
-        looking_for=data["looking_for"],
-        outreach_goal=data["outreach_goal"],
-        search_angles=data["search_angles"]
+        looking_for=data.get("looking_for", ""),
+        outreach_goal=data.get("outreach_goal", outreach_goal),
+        search_angles=data.get("search_angles", [])
     )
+
+
+def parse_json(text: str) -> dict:
+    try:
+        if "```json" in text:
+            json_str = text.split("```json")[1].split("```")[0]
+        elif "```" in text:
+            json_str = text.split("```")[1].split("```")[0]
+        else:
+            start = text.find("{")
+            end = text.rfind("}") + 1
+            json_str = text[start:end]
+        return json.loads(json_str.strip())
+    except:
+        return {}
 
 
 if __name__ == "__main__":
     print("Profile Extractor module loaded.")
-    

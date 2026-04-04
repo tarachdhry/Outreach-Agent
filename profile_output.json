@@ -1,58 +1,70 @@
 {
-  "headline": "AI-focused Product Manager who builds and scales AI systems",
-  "current_summary": "Tara Choudhary is an AI-focused Product Manager with significant hands-on experience in building LLM evaluation systems, RAG pipelines, and reliability frameworks. She has driven product and commercialization efforts at Morningstar Sustainalytics, delivering impressive growth. Tara leverages her combined expertise in AI technical development and strategic product management, thriving in early-stage startup environments.",
+  "headline": "AI Product Manager who crafts and leads cutting-edge AI system developments",
+  "current_summary": "Tara Choudhary is an AI-focused Product Manager with a rich background in designing and building advanced AI systems, such as LLM evaluation systems, RAG pipelines, and reliability frameworks. Through independent projects and in professional arenas, Tara has proven expertise in driving product strategies and commercializing B2B platforms, resulting in significant growth and technical advancements.",
   "technical_skills": [
     "LLM evaluation frameworks",
     "RAG pipelines",
-    "AI system architecture",
-    "Hybrid retrieval systems",
-    "Model stability and diagnostics"
+    "hybrid retrieval",
+    "model diagnostics",
+    "AI system integration"
   ],
   "product_skills": [
     "Agile development",
-    "Go-to-Market strategy",
-    "Product lifecycle management",
-    "Cross-functional leadership"
+    "go-to-market strategy",
+    "product analytics",
+    "cross-functional leadership"
   ],
   "unique_angles": [
-    "Hands-on creation of AI systems from concept to deployment",
-    "Proven track record in driving multimillion-dollar product growth",
-    "Expertise in integrating technical AI solutions with strategic business goals"
+    "Hands-on experience in building complex AI systems independently",
+    "Proven ability to lead product strategy and commercialization in B2B spaces",
+    "Strong foundation in handling both technical and strategic aspects of AI products"
   ],
   "proof_points": [
     {
-      "claim": "Increased multi-turn accuracy from 5% to 65% by redesigning system state handling.",
-      "context": "While developing an LLM Evaluation & Reliability System",
-      "insight": "Demonstrates deep technical expertise and problem-solving in AI development.",
-      "relevance": "technical"
+      "claim": "Revamped a RAG system to achieve 66% retrieval precision",
+      "context": "Re-architected a production-grade RAG pipeline, integrating data-quality enhancements and new retrieval methods",
+      "insight": "Shows technical expertise in AI retrieval systems and problem-solving capabilities",
+      "relevance": "technical",
+      "source_type": "personal_project",
+      "source_name": "RAG System",
+      "action_type": "built"
     },
     {
-      "claim": "Owned and led a growth of a platform resulting in a 35% increase in user adoption.",
-      "context": "At Morningstar Sustainalytics",
-      "insight": "Shows capability to strategically manage and scale user-facing products in financial tech.",
-      "relevance": "growth"
+      "claim": "Drove a 35% increase in user adoption for an issuer platform",
+      "context": "Managed platform strategy and user growth, utilizing data-driven feature development",
+      "insight": "Demonstrates strong product management and growth driving skills",
+      "relevance": "growth",
+      "source_type": "job",
+      "source_name": "Morningstar Sustainalytics",
+      "action_type": "led"
     },
     {
-      "claim": "Led the commercialization strategy for multiple products, generating $15M in revenue.",
-      "context": "Senior Associate-ESG Product Commercialization at Morningstar Sustainalytics",
-      "insight": "Highlights successful strategic and financial leadership in product commercialization.",
-      "relevance": "leadership"
+      "claim": "Generated $15M in new revenue through strategic product launches",
+      "context": "Spearheaded commercialization strategies for multiple products, enhancing market positioning",
+      "insight": "Highlights ability to strategically launch and position products for revenue growth",
+      "relevance": "product",
+      "source_type": "job",
+      "source_name": "Morningstar Sustainalytics",
+      "action_type": "led"
     },
     {
-      "claim": "Developed AI systems through independent projects and production-style experimentation with successful outcomes.",
-      "context": "Across various personal projects in AI domain",
-      "insight": "Proves autonomy and initiative in applying AI innovations practically.",
-      "relevance": "technical"
+      "claim": "Built and deployed an AI-powered fashion advisor platform",
+      "context": "Developed a multi-modal AI system using GPT-4V and PyTorch, integrating computer vision and personalized recommendations",
+      "insight": "Demonstrates hands-on capability in developing tailored AI solutions",
+      "relevance": "technical",
+      "source_type": "personal_project",
+      "source_name": "Fashion Advisor AI Platform",
+      "action_type": "built"
     }
   ],
-  "looking_for": "Product Manager roles in early-stage AI startups, particularly Series A/B with small, agile teams focused on pioneering in AI technology.",
+  "looking_for": "Seeking roles as a Product Manager or Growth Manager in Series A/B AI startups with small, dynamic teams.",
   "outreach_goal": "network_for_job",
   "search_angles": [
-    "Startups actively developing AI tools and platforms",
-    "Series A/B companies with strong technological focus",
-    "Teams that value hands-on technical experience in product leadership",
-    "Startups demonstrating growth potential and innovative product offerings",
-    "Opportunities where leading end-to-end product development is emphasized",
-    "Environments that integrate product management with AI technical development"
+    "AI startups",
+    "Product management in AI environments",
+    "Technical credibility in AI system building",
+    "Series A/B funding stage",
+    "Roles emphasizing cross-functional team leadership",
+    "Positions that require both technical and product growth expertise"
   ]
 }
